@@ -1,0 +1,38 @@
+name: Nuela
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Nuela:
+    type: application
+    platform: iOS
+    sources:
+      - NuelaApp
+      - Shared
+    dependencies:
+      - target: NuelaExtension
+        embed: true
+    info:
+      path: NuelaApp/Info.plist
+      properties:
+        CFBundleDisplayName: nuéla
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.nuela
+        TARGETED_DEVICE_FAMILY: "1"
+  NuelaExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - NuelaExtension
+      - Shared
+    info:
+      path: NuelaExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.nuela.extension
+        TARGETED_DEVICE_FAMILY: "1"
