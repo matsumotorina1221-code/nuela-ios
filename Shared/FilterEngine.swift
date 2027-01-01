@@ -1,7 +1,7 @@
 import CoreImage
 import UIKit
 
-/// フィルター6枚の最小実装。被写体中心マスクと肌処理は次工程で足す。
+/// 向きを補正済みの画像に肌・唇、全体フィルターの順で適用する。
 enum FilterEngine {
     static let names = ["なし", "抜け感", "窓あかり", "ブラッシュ", "グレージュ", "夜カフェ"]
 
@@ -27,6 +27,12 @@ enum FilterEngine {
     }
 
     static func apply(to image: CIImage, preset: NuelaPreset) -> CIImage {
+        let preview = SkinEngine.preview(of: image)
+        return apply(to: image, preset: preset, faces: SkinEngine.detect(in: preview))
+    }
+
+    static func apply(to source: CIImage, preset: NuelaPreset, faces: [SkinEngine.Face]) -> CIImage {
+        let image = SkinEngine.apply(to: source, preset: preset, faces: faces)
         let index = max(0, min(params.count - 1, preset.filterIndex))
         if index == 0 { return image }
         let k = effectiveStrength(index: index, strength: preset.filterStrength)
